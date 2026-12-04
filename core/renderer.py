@@ -1,10 +1,4 @@
-
-import os
-
-from dotenv import load_dotenv
 from PIL import Image, ImageDraw, ImageFont
-
-
 
 
 def render_calender(a,img_path, square_size, left_margin, top_margin, spacing, columns, rows, yday, no_of_day, progress):
