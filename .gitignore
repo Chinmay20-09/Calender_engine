@@ -4,3 +4,4 @@ core/__pycache__
 tests/__pycache__
 short/__pycache__
 .venv
+.env
