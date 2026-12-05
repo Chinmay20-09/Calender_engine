@@ -6,12 +6,21 @@ from core.date_utlis import get_date_info
 from core.renderer import render_calender
 
 load_dotenv()
-width = int(os.getenv("img_width"))
-height = int(os.getenv("img_height"))
+
+width_value = os.getenv("img_width")
+height_value = os.getenv("img_height")
+if width_value is None or height_value is None:
+    raise ValueError("Configure img_width and img_height in .env file")
+
+try:
+    width = int(width_value)
+    height = int(height_value)
+except ValueError as exc:
+    raise ValueError("img_width and img_height must be integers") from exc
+
 img_size = (width, height)
 
-if width is None and height is None:
-    raise ValueError("Configure img_width and img_height in .env file")
+
 columns = 20
 rows = 20
 spacing = 20

@@ -2,10 +2,10 @@ from PIL import Image, ImageDraw, ImageFont
 
 
 def render_calender(img_size,a,img_path, square_size, left_margin, top_margin, spacing, columns, rows, yday, no_of_day, progress):
+    with Image.new("RGB",(img_size),"White") as im:
+        im.save(img_path)
     with Image.open(img_path) as im:
         draw = ImageDraw.Draw(im)
-        Image.new("RGB",(img_size),"White")
-        im.save(img_path)
         draw.text(
         xy=(440, 100),
         text="Progress: " + str(progress) + "%",

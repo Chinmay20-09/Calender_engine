@@ -22,6 +22,7 @@ git clone https://github.com/Chinmay20-09/Calender_engine.git
 cd Calender_engine
 python -m venv .venv
 pip install -r requirements.txt
+Copy-Item .env.example .env
 ```
 
 ## devnotes
