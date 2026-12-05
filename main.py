@@ -3,20 +3,22 @@ import os
 from dotenv import load_dotenv
 
 from core.date_utlis import get_date_info
-from core.renderer import render_calender
+from core.renderer import render_calender, render_plain
 
 load_dotenv()
 
 width_value = os.getenv("img_width")
 height_value = os.getenv("img_height")
-if width_value is None or height_value is None:
-    raise ValueError("Configure img_width and img_height in .env file")
+Image_path = os.getenv("img_path")
+if width_value is None or height_value is None or Image_path is None:
+    raise ValueError("Configure img_width, img_height, and img_path in .env file")
 
 try:
     width = int(width_value)
     height = int(height_value)
+    img_path = str(Image_path)
 except ValueError as exc:
-    raise ValueError("img_width and img_height must be integers") from exc
+    raise ValueError("img_width and img_height must be integers, and img_path must be a string") from exc
 
 img_size = (width, height)
 
@@ -43,5 +45,7 @@ print("Play area:", play_area_width, play_area_height)
 print("Grid capacity:", columns * rows)
 print("Expected columns:", columns)
 print("Actual square size:", square_size)
-
-render_calender(img_size,a, img_path, square_size, left_margin, top_margin, spacing, columns, rows, yday, no_of_day, progress)
+if os.path.exists(Image_path):
+    render_calender(a, img_path, square_size, left_margin, top_margin, spacing, columns, rows, yday, no_of_day, progress)
+else:
+    render_plain(img_size, img_path)

@@ -1,9 +1,12 @@
 from PIL import Image, ImageDraw, ImageFont
 
 
-def render_calender(img_size,a,img_path, square_size, left_margin, top_margin, spacing, columns, rows, yday, no_of_day, progress):
-    with Image.new("RGB",(img_size),"White") as im:
+def render_plain(img_size, img_path):
+    with Image.new("RGB", img_size, "White") as im:
         im.save(img_path)
+
+def render_calender(a,img_path, square_size, left_margin, top_margin, spacing, columns, rows, yday, no_of_day, progress):
+    
     with Image.open(img_path) as im:
         draw = ImageDraw.Draw(im)
         draw.text(
