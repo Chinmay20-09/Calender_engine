@@ -35,4 +35,4 @@ print("Grid capacity:", columns * rows)
 print("Expected columns:", columns)
 print("Actual square size:", square_size)
 
-render_calender(a, img_path, square_size, left_margin, top_margin, spacing, columns, rows, yday, no_of_day, progress)
+render_calender(img_size,a, img_path, square_size, left_margin, top_margin, spacing, columns, rows, yday, no_of_day, progress)
